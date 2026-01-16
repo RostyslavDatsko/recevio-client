@@ -1,0 +1,160 @@
+:root{
+  --white: #fff;
+  --white-90: rgba(255,255,255,.9);
+  --white-85: rgba(255,255,255,.85);
+  --white-35: rgba(255,255,255,.35);
+  --white-22: rgba(255,255,255,.22);
+  --white-20: rgba(255,255,255,.20);
+  --white-15: rgba(255,255,255,.15);
+  --white-12: rgba(255,255,255,.12);
+  --white-09: rgba(255,255,255,.09);
+  --card-border: rgba(255,255,255,.2);
+  --panel-bg: rgba(0,0,0,.35);
+  --shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+/* Layout */
+.page{
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  box-sizing:border-box;
+  background: linear-gradient(135deg, #d946ef 0%, #7c3aed 45%, #06b6d4 100%);
+}
+
+.wrap{ width:100%; max-width:980px; }
+
+.card{
+  border-radius:24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  background: var(--white-09);
+  border:1px solid var(--card-border);
+  overflow:hidden;
+}
+
+/* Header */
+.header{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  padding:28px 32px;
+  background: linear-gradient(to bottom, var(--white-15), transparent);
+}
+
+.headerIcon{
+  width:56px; height:56px;
+  display:grid; place-items:center;
+  border-radius:14px;
+  background: var(--white-12);
+}
+
+.title{ color: var(--white); margin:0; font-size:28px; font-weight:700; }
+.sub{ color: var(--white-85); margin:0; font-size:13px; }
+
+/* Body grid */
+.body{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:24px;
+  padding:28px;
+}
+@media (max-width: 860px){
+  .body{ grid-template-columns: 1fr; }
+}
+
+/* Dropzone */
+.dropzone{
+  position:relative;
+  border-radius:18px;
+  border:2px dashed var(--white-35);
+  padding:24px;
+  text-align:center;
+  cursor:pointer;
+  background: linear-gradient(to bottom, var(--white-12), transparent);
+  transition: transform .08s ease, border-color .15s ease, background .15s ease;
+}
+.dropzone:hover{
+  transform: translateY(-1px);
+  border-color: var(--white-22);
+  background: linear-gradient(to bottom, var(--white-15), transparent);
+}
+.dropInner{
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.iconBadge{
+  padding:12px; border-radius:12px; background: var(--white-12); color: var(--white);
+}
+.dropTitle{ color: rgba(255,255,255,.95); font-weight:600; }
+.dropHint{ color: rgba(255,255,255,.8); font-size:13px; }
+.hiddenInput{ display:none; }
+
+/* Selected file row */
+.fileRow{
+  margin-top:12px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  border-radius:12px;
+  padding:10px;
+  background: var(--white-12);
+  border:1px solid var(--white-22);
+  color: var(--white);
+}
+.fileName{
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:70%;
+}
+.linkBtn{
+  background:transparent; border:0; color: var(--white);
+  opacity:.9; text-decoration:underline; cursor:pointer; padding:0;
+}
+.linkBtn:hover{ opacity: 1; }
+
+/* Actions */
+.actions{ margin-top:16px; display:flex; gap:12px; align-items:center; }
+
+.primaryBtn, .secondaryBtn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 18px; border-radius:12px; border:0;
+  color: var(--white); cursor:pointer;
+  transition: transform .08s ease, opacity .15s ease, background .15s ease, border-color .15s ease;
+  user-select:none;
+}
+
+.primaryBtn{
+  font-weight:700;
+  background: var(--white-22);
+}
+.primaryBtn:hover:not(:disabled){ transform: translateY(-1px); }
+.primaryBtn:disabled{
+  opacity:.5; cursor:not-allowed;
+}
+
+.secondaryBtn{
+  font-weight:600;
+  background: var(--white-12);
+  border:1px solid var(--white-20);
+}
+.secondaryBtn:hover:not(:disabled){
+  transform: translateY(-1px);
+  background: var(--white-15);
+}
+
+/* Error */
+.error{ margin-top:12px; color:#ffd1d1; font-size:14px; }
+
+/* Utilities */
+.inlineFlex{ display:inline-flex; align-items:center; gap:8px; }
+
+/* Footer note */
+.footNote{
+  color: var(--white-90);
+  text-align:center;
+  margin-top:12px;
+  font-size:12px;
+}
+.code{
+  background: var(--white-22);
+  padding:2px 6px;
+  border-radius:6px;
+}
